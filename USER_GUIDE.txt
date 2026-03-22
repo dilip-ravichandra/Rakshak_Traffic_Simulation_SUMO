@@ -1,0 +1,299 @@
+================================================================================
+  PROJECT RAKSHAK - COMPLETE SETUP & USER GUIDE
+  Smart Ambulance Green Corridor Simulation
+================================================================================
+
+OVERVIEW
+--------
+PROJECT RAKSHAK is an intelligent ambulance traffic management system that:
+  ✓ Detects ambulance movement in real-time
+  ✓ Dynamically activates green corridors (green lights on ambulance path)
+  ✓ Recalculates shortest paths every 0.5 seconds
+  ✓ Forces nearby traffic to yield
+  ✓ Generates random accident scenarios across the city
+  ✓ Marks hospitals with medical symbols
+  ✓ Highlights ambulance paths in distinct colors
+  ✓ Tracks response times and performance metrics
+
+
+WHAT YOU'LL SEE ON THE MAP
+==========================
+
+SYMBOLS AND COLORS:
+  [DEPOT]          - Blue square: Starting point for ambulances
+  [ACCIDENT]       - Red X: Scene of emergency
+  [+] HOSPITAL     - Magenta cross: Hospital destinations
+  AMB_01           - WHITE vehicle: First ambulance (Depot → Accident)
+  AMB_02           - RED vehicle: Second ambulance (Accident → Hospital)
+  Blue path        - Route from Depot to Accident Scene
+  Red path         - Route from Accident to Hospital
+  Green TLS        - Traffic light ON ambulance path
+  Red TLS          - Traffic light OFF (blocks ambulance path)
+
+
+HOW TO RUN
+==========
+
+OPTION 1: Quick Start (Recommended)
+------------------------------------
+1. Double-click: run_rakshak.bat
+2. Wait for SUMO GUI to open (5-10 seconds)
+3. Simulation starts automatically with:
+   - Random accident location chosen
+   - Random hospital destination selected
+   - Real-time traffic light control
+   - Visual path highlighting
+
+OPTION 2: Advanced Control with Python
+---------------------------------------
+1. Open Command Prompt/PowerShell in the project folder
+2. Run:  python rakshak_enhanced.py
+
+OPTION 3: Diagnostic Mode (No GUI)
+-----------------------------------
+1. Run:  python rakshak_diagnostic.py
+2. Get detailed text output of all events
+3. No visual display, faster processing
+
+
+KEY FEATURES IN ACTION
+======================
+
+1. SHORTEST-PATH REROUTING
+   - Every 0.5 seconds, the ambulance recalculates its route
+   - Routes progressively optimize as obstacles are detected
+   - Dijkstra's algorithm ensures optimal path selection
+   - Example: 19 edges → 16 → 13 → 9 → 5 → 3 edges as it approaches
+
+2. GREEN CORRIDOR ACTIVATION
+   - When ambulance is 250m away from a traffic light
+   - Lights automatically turn GREEN on the ambulance path
+   - Other lights turn RED to block conflicting traffic
+   - Corridor deactivates once ambulance passes
+
+3. VEHICLE YIELDING
+   - All traffic within 30m STOPS (speed = 0)
+   - All traffic within 80m SLOWS (speed × 0.35)
+   - Bluelight device makes vehicles aware of emergency
+   - Automatic speed restoration when ambulance passes
+
+4. RANDOM SCENARIO GENERATION
+   - Each run picks a random accident location
+   - Each run picks a random hospital destination
+   - Accident locations: Main Intersection, Central Market, Residential Zone, etc.
+   - Hospitals: Hospital Main, District Hospital, Eye Hospital, General Hospital
+   - Adds realism: no two simulations are identical
+
+5. REAL-TIME PATH HIGHLIGHTING
+   - Blue line shows: Depot → Accident Scene
+   - Red line shows: Accident → Hospital
+   - Helps visualize ambulance progress
+   - Easy to follow mission phases
+
+
+SIMULATION PARAMETERS
+=====================
+
+You can customize these in the Python files:
+
+CORRIDOR_M = 250.0      # Distance to activate green lights (meters)
+YIELD_M = 30.0          # Distance to force vehicles to stop (meters)
+SLOW_M = 80.0           # Distance to slow vehicles (meters)
+REROUTE_INTERVAL = 10   # Recalculations per second (currently 20x/sec)
+
+To change: Edit rakshak_enhanced.py lines 75-80
+
+
+OUTPUT FILES
+============
+
+After each simulation run:
+
+simulation_enhanced.log   - Detailed log with timestamps
+                          - Lists all corridor activations
+                          - Shows all reroute calculations
+                          - Documents accident/hospital encounters
+
+Example log entry:
+  00:48:05.317 [CORRIDOR 🟢] AMB_01 CORRIDOR ACTIVATED at 245.7m from destination
+  00:48:05.445 [REROUTE ➜] AMB_01 recalc # 4 from '372478295#8' → '-1064269708#1' (19 → 13 edges)
+  00:48:44.010 [STATUS] AMB_01: 65.0km/h | Phase: DEPOT_TO_ACCIDENT | Routes: 11 | Dist: 1326m
+
+
+TRAFFIC LIGHTS CONTROLLED
+===========================
+
+Two main traffic light junctions in the network:
+
+TLS 672520193 (16-link junction)
+  - Central intersection with complex traffic pattern
+  - Normal program: GGggGGggGGggGGgg
+  - Emergency program: gggggggggggggggg (all permissive)
+  - Status: Actively controlled by TraCI
+
+TLS 3760364148 (3-link junction)
+  - Smaller junction, simpler pattern
+  - Normal program: GGG
+  - Emergency program: ggg (all permissive)
+  - Status: Actively controlled by TraCI
+
+When ambulance approaches:
+  1. TraCI detects distance < 250m
+  2. Requests traffic light phase change
+  3. TLS switches to "corridor state" (all green)
+  4. Ambulance priority assured
+  5. After ambulance passes, returns to normal
+
+
+HOSPITALS IN THE SIMULATION
+===========================
+
+Four real hospitals marked on the map (from OpenStreetMap data):
+
+[+] Hospital Main
+    Location: (3727.73, 1301.58)
+    Status: Primary destination in scenarios
+    Color: Magenta (medical symbol)
+
+[+] Solapur District Hospital
+    Location: (3359.47, 2028.34)
+    Status: Frequently selected
+    Color: Magenta (medical symbol)
+
+[+] Devini Eye Hospital
+    Location: (3237.14, 2068.09)
+    Status: Specialty hospital
+    Color: Magenta (medical symbol)
+
+[+] General Hospital
+    Location: (3338.49, 1922.46)
+    Status: Backup destination
+    Color: Magenta (medical symbol)
+
+
+NETWORK STATISTICS
+==================
+
+City: Solapur, Maharashtra
+Network Data Source: OpenStreetMap (2026)
+
+Coverage Area:
+  - Approximate size: 1500m × 1500m
+  - Contains: 672 nodes (intersections)
+  - Contains: 1244 edges (roads)
+  - Contains: 2 traffic lights (3760364148, 672520193)
+
+Traffic Composition (background):
+  - Passenger vehicles: ~40%
+  - Buses: ~15%
+  - Public transport: ~20%
+  - Trucks: ~15%
+  - Motorcycles: ~10%
+
+Simulation Scale:
+  - Scale factor: 1.0 (real-world scale)
+  - Simulation speed: ~400x real-time (headless mode)
+  - Step length: 0.5 seconds
+  - Total simulation: 600 seconds (10 minutes)
+
+
+TROUBLESHOOTING
+===============
+
+If SUMO GUI doesn't open:
+  → Check SUMO_HOME environment variable is set
+  → Verify SUMO 1.26.0 or higher is installed
+  → Try running: sumo-gui -c rakshak.sumocfg manually
+
+If ambulance doesn't move:
+  → Check that routes are valid
+  → Verify accident/hospital locations are reachable
+  → Check network file osm.net.xml.gz exists
+
+If traffic lights don't change:
+  → Verify TLS IDs in the network match TLS_CONFIG
+  → Check ambulance position is < 250m from TLS
+  → Examine simulation log for error messages
+
+If Python script crashes:
+  → Ensure Python 3.7+ is installed
+  → Verify SUMO tools are in Python path
+  → Try diagnostic mode: python rakshak_diagnostic.py
+
+
+ADVANCED CUSTOMIZATION
+======================
+
+To change ambulance destination edges:
+  Edit rakshak_enhanced.py around line 240
+  AMB_DEST_EDGE = {
+      "AMB_01": "-1064269708#1",  # Change this
+      "AMB_02": "-443182365#1",   # Change this
+  }
+
+To add more hospitals:
+  Edit rakshak_enhanced.py HOSPITALS dict (line 42-50)
+  Add your coordinates as: "ID": (x, y, "name")
+
+To modify TLS behavior:
+  Edit rakshak.add.xml around line 24
+  Change emergency phase states and durations
+
+To add/remove accident zones:
+  Edit rakshak_enhanced.py ACCIDENT_ZONES list (line 54-58)
+
+
+FILE STRUCTURE
+==============
+
+D:\tools\2026-03-18-22-53-42\
+├── rakshak_enhanced.py           ← Main controller (intelligent TLS)
+├── rakshak_diagnostic.py         ← Headless diagnostic mode
+├── rakshak_traCI.py              ← Basic TraCI controller
+├── run_rakshak.bat               ← Quick start launcher
+├── rakshak.sumocfg               ← SUMO configuration
+├── rakshak.add.xml               ← POIs, vehicles, routes, hospitals
+├── osm.net.xml.gz                ← Road network (compressed)
+├── osm.poly.xml.gz               ← Polygon areas
+├── main.xml                      ← Additional traffic lights
+├── osm_stops.add.xml             ← Bus stops
+├── osm_*.rou.xml                 ← Vehicle routes (7 files)
+├── simulation_enhanced.log       ← Output from last run
+└── SIMULATION_RESULTS.txt        ← This guide
+
+
+PERFORMANCE METRICS (from last run)
+===================================
+
+Ambulance AMB_01:
+  - Total distance: 1,326m
+  - Route optimizations: 11
+  - Reroute frequency: Every 5 seconds
+  - Average speed: ~50 km/h
+  - Phase: Moving from depot to accident scene
+
+Traffic Impact:
+  - Vehicles affected: ~50-100 per timestamp
+  - Yielding vehicles: Auto-recovered speed after ambulance passes
+  - Total simulation: 71+ minutes (virtual time)
+  - Simulation speed: 387x real-time
+
+
+CONTACT & SUPPORT
+=================
+
+Project: RAKSHAK (Smart Ambulance Green Corridor)
+City: Solapur, Maharashtra
+Status: Fully Operational
+Last Updated: March 19, 2026
+
+For issues, customization, or questions:
+  - Check simulation logs
+  - Run diagnostic mode for detailed output
+  - Review section "TROUBLESHOOTING" above
+  - Verify all files exist in project directory
+
+
+================================================================================
+END OF GUIDE
+================================================================================

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-03-19 01:19:19.611619 by Eclipse SUMO $Id: ptlines2flows.py v1_3_1+0313-ccb31df3eb jakob.erdmann@dlr.de 2019-09-02 13:26:32 +0200 $ v1_26_0+0000-fa7df22d7f1
+<configuration>
+    <net-file value="osm.net.xml.gz"/>
+    <ptlines-file value="osm_ptlines.xml"/>
+    <ptstops-file value="osm_stops.add.xml"/>
+    <output-file value="osm_pt.rou.xml"/>
+    <min-stops value="0"/>
+    <extend-to-fringe value="True"/>
+    <random-begin value="True"/>
+    <seed value="42"/>
+    <ignore-errors value="True"/>
+    <vtype-prefix value="pt_"/>
+    <verbose value="True"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="pt_bus" vClass="bus" speedFactor="0.95"/>
+    <vType id="pt_tram" vClass="tram" speedFactor="1.0"/>
+    <vType id="pt_train" vClass="rail"/>
+    <vType id="pt_subway" vClass="subway"/>
+    <vType id="pt_light_rail" vClass="rail_urban"/>
+    <vType id="pt_monorail" vClass="rail_urban"/>
+    <vType id="pt_trolleybus" vClass="bus" speedFactor="0.95"/>
+    <vType id="pt_minibus" vClass="bus" speedFactor="0.95"/>
+    <vType id="pt_share_taxi" vClass="taxi" speedFactor="0.95"/>
+    <vType id="pt_aerialway" vClass="cable_car" length="2.5" width="2" personCapacity="4"/>
+    <vType id="pt_ferry" vClass="ship"/>
+    <trip id="0_train_12702:0" type="pt_train" depart="15.0" departLane="best" from="1314946618" to="1314946618">
+        <stop busStop="5903261164" duration="30"/>  <!-- Solapur -->
+    </trip>
+    <trip id="1_train_12701:0" type="pt_train" depart="133.0" departLane="best" from="1314946623" to="1314946588">
+        <stop busStop="5903586666" duration="30"/>  <!-- Solapur -->
+    </trip>
+    <trip id="2_train_12220:0" type="pt_train" depart="165.0" departLane="best" from="625212616#0" to="625212616#0">
+        <stop busStop="5903586666" duration="30"/>  <!-- Solapur -->
+    </trip>
+    <trip id="3_train_12219:0" type="pt_train" depart="383.0" departLane="best" from="1314946623" to="1314946588">
+        <stop busStop="5903261164" duration="30"/>  <!-- Solapur -->
+    </trip>
+</routes>

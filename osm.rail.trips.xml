@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-03-19 01:20:10.506532 by Eclipse SUMO randomTrips.py v1_26_0+0000-fa7df22d7f1
+<configuration>
+    <net-file value="osm.net.xml.gz"/>
+    <output-trip-file value="osm.rail.trips.xml"/>
+    <route-file value="osm.rail.rou.xml"/>
+    <prefix value="rail"/>
+    <trip-attributes value="departLane=&quot;best&quot;"/>
+    <fringe-start-attributes value="departSpeed=&quot;max&quot;"/>
+    <vehicle-class value="rail"/>
+    <fringe-factor value="40"/>
+    <edge-permission value="rail"/>
+    <via-edge-types value="highway.motorway,highway.motorway_link,highway.trunk_link,highway.primary_link,highway.secondary_link,highway.tertiary_link"/>
+    <seed value="47"/>
+    <min-distance value="2400.0"/>
+    <min-distance.fringe value="10.0"/>
+    <remove-loops value="True"/>
+    <insertion-density value="2.0"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="rail_rail" vClass="rail"/>
+    <trip id="rail0" depart="0.00" from="-1314946588" to="1314946586" departLane="best" type="rail_rail"/>
+    <trip id="rail1" depart="48.17" from="-1314946586" to="-625212623" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail2" depart="96.34" from="1314946623" to="-625249558#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail3" depart="144.51" from="-1314946586" to="-625249558#3" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail4" depart="192.67" from="-1314946586" to="-625212637#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail5" depart="240.84" from="1314946623" to="-625249558#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail6" depart="289.01" from="1314946623" to="655068853" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail7" depart="337.18" from="-1314946586" to="-625212637#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail8" depart="385.35" from="625249558#0" to="1314946586" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail9" depart="433.52" from="-1314946586" to="-655068852" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail10" depart="481.69" from="-1314946586" to="1314946588" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail11" depart="529.86" from="1314946623" to="655068853" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail12" depart="578.02" from="625212637#0" to="1314946586" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail13" depart="626.19" from="1314946623" to="-625249558#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail14" depart="674.36" from="-1314946586" to="655068853" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail15" depart="722.53" from="625212637#0" to="-1314946623" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail16" depart="770.70" from="1314946623" to="625249539#3" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail17" depart="818.87" from="-1314946586" to="-625212637#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail18" depart="867.04" from="1314946623" to="625249539#3" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail19" depart="915.20" from="1314946623" to="-625249558#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail20" depart="963.37" from="625249558#0" to="1314946586" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail21" depart="1011.54" from="1314946619" to="1314946586" departLane="best" type="rail_rail"/>
+    <trip id="rail22" depart="1059.71" from="-1314946586" to="625249539#3" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail23" depart="1107.88" from="1314946623" to="-625212637#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail24" depart="1156.05" from="1314946623" to="655068853" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail25" depart="1204.22" from="1314946623" to="625249539#3" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail26" depart="1252.39" from="625212623" to="1314946586" departLane="best" type="rail_rail"/>
+    <trip id="rail27" depart="1300.55" from="-1314946586" to="655068853" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail28" depart="1348.72" from="-1314946586" to="655068853" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail29" depart="1396.89" from="625249556#0" to="-1314946623" departLane="best" type="rail_rail"/>
+    <trip id="rail30" depart="1445.06" from="-1314946586" to="-655068852" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail31" depart="1493.23" from="625212637#0" to="1314946586" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail32" depart="1541.40" from="625212637#0" to="1314946586" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail33" depart="1589.57" from="1314946623" to="625249539#3" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail34" depart="1637.73" from="625212637#0" to="1314946586" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail35" depart="1685.90" from="1314946623" to="655068853" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail36" depart="1734.07" from="-1314946586" to="625249539#3" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail37" depart="1782.24" from="625212637#0" to="1314946586" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail38" depart="1830.41" from="-1314946586" to="-625212637#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail39" depart="1878.58" from="-1314946586" to="-625249558#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail40" depart="1926.75" from="1314946623" to="655068853" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail41" depart="1974.91" from="-1314946588" to="1314946586" departLane="best" type="rail_rail"/>
+    <trip id="rail42" depart="2023.08" from="625249558#0" to="1314946586" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail43" depart="2071.25" from="-1314946586" to="625249539#3" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail44" depart="2119.42" from="1314946623" to="655068853" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail45" depart="2167.59" from="1314946623" to="655068848#2" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail46" depart="2215.76" from="1314946623" to="625249539#3" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail47" depart="2263.93" from="-1314946586" to="-625249558#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail48" depart="2312.10" from="625249558#0" to="1314946586" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail49" depart="2360.26" from="-1314946586" to="-655068852" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail50" depart="2408.43" from="625212637#0" to="625212637#4" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail51" depart="2456.60" from="-1314946586" to="655068848#2" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail52" depart="2504.77" from="-1314946586" to="-625212637#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail53" depart="2552.94" from="1314946623" to="-655068852" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail54" depart="2601.11" from="1314946623" to="625249539#3" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail55" depart="2649.28" from="625249558#0" to="-1314946623" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail56" depart="2697.44" from="625212637#0" to="1314946586" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail57" depart="2745.61" from="1314946623" to="-625212637#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail58" depart="2793.78" from="-1314946586" to="-655068852" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail59" depart="2841.95" from="1314946623" to="625249539#3" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail60" depart="2890.12" from="1314946623" to="-655068852" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail61" depart="2938.29" from="1314946623" to="-625249558#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail62" depart="2986.46" from="1314946623" to="655068853" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail63" depart="3034.63" from="-1314946586" to="655068853" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail64" depart="3082.79" from="1314946623" to="655068853" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail65" depart="3130.96" from="625249558#2" to="-1314946623" departLane="best" type="rail_rail"/>
+    <trip id="rail66" depart="3179.13" from="625212637#0" to="-1314946623" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail67" depart="3227.30" from="1314946623" to="625249539#3" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail68" depart="3275.47" from="-1314946619" to="-1314946623" departLane="best" type="rail_rail"/>
+    <trip id="rail69" depart="3323.64" from="-1314946586" to="625249539#3" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail70" depart="3371.81" from="1314946623" to="655068848#2" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail71" depart="3419.97" from="625249558#0" to="1314946586" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail72" depart="3468.14" from="-1314946586" to="-625212637#0" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail73" depart="3516.31" from="625212637#0" to="625212637#4" departLane="best" type="rail_rail" departSpeed="max"/>
+    <trip id="rail74" depart="3564.48" from="-1314946586" to="-655068852" departLane="best" type="rail_rail" departSpeed="max"/>
+</routes>

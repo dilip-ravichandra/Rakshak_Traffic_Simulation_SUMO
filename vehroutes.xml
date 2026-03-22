@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-03-19T01:19:21.293340+05:30 by Eclipse SUMO sumo 1.26.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="osm.net.xml.gz"/>
+        <route-files value="trips.trips.xml"/>
+        <additional-files value="osm_stops.add.xml"/>
+    </input>
+
+    <output>
+        <vehroute-output value="vehroutes.xml"/>
+        <stop-output value="stopinfos.xml"/>
+    </output>
+
+    <time>
+        <begin value="0.0"/>
+    </time>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <time-to-teleport.disconnected value="0"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.adaptation-interval value="0"/>
+    </routing>
+
+    <report>
+        <aggregate-warnings value="5"/>
+        <error-log value="trips.trips.xml.errorlog"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="0_train_12702:0" type="pt_train" depart="15.00" departLane="0" arrival="172.00">
+        <route edges="1314946618"/>
+        <stop busStop="5903261164" duration="30.00"/>
+    </vehicle>
+
+    <vehicle id="1_train_12701:0" type="pt_train" depart="133.00" departLane="0" arrival="389.00">
+        <route edges="1314946623 1314946587#0 1314946587#1 655068844 1314946621#0 1314946621#1 625212616#0 625212616#1 1314946620 1314946619 1314946588"/>
+        <stop busStop="5903586666" duration="30.00"/>
+    </vehicle>
+
+    <vehicle id="2_train_12220:0" type="pt_train" depart="363.00" departLane="0" arrival="493.00">
+        <route edges="625212616#0"/>
+        <stop busStop="5903586666" duration="30.00"/>
+    </vehicle>
+
+    <vehicle id="3_train_12219:0" type="pt_train" depart="389.00" departLane="0" arrival="645.00">
+        <route edges="1314946623 1314946587#0 1314946587#1 1314946618 1314946588"/>
+        <stop busStop="5903261164" duration="30.00"/>
+    </vehicle>
+
+</routes>

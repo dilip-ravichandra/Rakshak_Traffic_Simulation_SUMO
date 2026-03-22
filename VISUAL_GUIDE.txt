@@ -1,0 +1,293 @@
+================================================================================
+  VISUAL QUICK REFERENCE - WHAT YOU'LL SEE ON THE MAP
+================================================================================
+
+WHEN YOU RUN THE SIMULATION:
+=============================
+
+1. STARTUP SCREEN
+   ================
+   - SUMO GUI opens showing Solapur city map
+   - Road network visible (yellow/gray roads)
+   - Polygons showing areas (green, gray, brown)
+   - Ready for simulation to start
+
+2. AT T=0 SECONDS (Simulation Start)
+   ===================================
+   
+   [DEPOT]                          ← BLUE SQUARE (starting point)
+   |                                  Color: 0,102,204 (deep blue)
+   |                                  Size: Large 25x25 pixels
+   |                                  Name: "AMBULANCE DEPOT"
+   |
+   ~~~ BLUE PATH ~~~                ← Highlighted route to accident
+   |        (route_to_accident_highlight)
+   |        Color: BLUE (0,0,255)
+   |        Line width: 3.0 pixels
+   |        Shows entire path from depot
+   |
+   |
+   [ACCIDENT]                       ← RED X MARK (emergency location)
+       Color: 255,0,0 (pure red)
+       Size: Large 30x30 pixels
+       Name: "ACCIDENT SCENE"
+       Position: Randomly chosen zone ±100m
+
+
+3. HOSPITAL LOCATIONS
+   ===================
+   
+   Scattered across map (marked with [+] symbol):
+   
+   [+] Hospital Main
+       Position: x=3727.73, y=1301.58
+       Color: Magenta (255,0,128)
+       Size: 28x28 pixels
+   
+   [+] Solapur District Hospital
+       Position: x=3359.47, y=2028.34
+       Color: Magenta (255,0,128)
+       Size: 28x28 pixels
+   
+   [+] Devini Eye Hospital
+       Position: x=3237.14, y=2068.09
+       Color: Magenta (255,0,128)
+       Size: 28x28 pixels
+   
+   [+] General Hospital
+       Position: x=3338.49, y=1922.46
+       Color: Magenta (255,0,128)
+       Size: 28x28 pixels
+
+
+4. AMBULANCES ON ROAD
+   ===================
+   
+   AMB_01 (First ambulance)
+   ├─ Color: WHITE (1.0,1.0,1.0)
+   ├─ Shape: Emergency vehicle icon
+   ├─ Route: BLUE (to accident scene)
+   ├─ Mission: Depot → Accident (pickup)
+   └─ Starts at t=0s
+   
+   AMB_02 (Second ambulance)
+   ├─ Color: RED (1.0,0.0,0.0)
+   ├─ Shape: Emergency vehicle icon
+   ├─ Route: RED (to hospital)
+   ├─ Mission: Accident → Hospital (delivery)
+   └─ Starts at t=180s (3 minutes in)
+
+
+5. TRAFFIC LIGHTS
+   ===============
+   
+   Normal state:
+   ├─ Green: ●●● (some lanes have green)
+   ├─ Red: ●●● (other lanes have red)
+   └─ Yellow: ●●● (transition state)
+   
+   When ambulance approaches (< 250m):
+   ├─ TLS changes to: ALL GREEN
+   ├─ Effect: Ambulance path is clear
+   ├─ Other directions: Stop and wait
+   └─ Duration: Until ambulance passes
+
+
+6. TRAFFIC BEHAVIOR
+   ==================
+   
+   Normal vehicles:
+   ├─ Color: Varies by type (blue cars, yellow buses, etc.)
+   ├─ Speed: According to speed limits
+   └─ Behavior: Standard traffic rules
+   
+   When ambulance within 30m:
+   ├─ Speed: DROPS TO 0 (STOP)
+   ├─ Visual: Vehicle stands still
+   └─ Duration: Until ambulance passes +buffer
+   
+   When ambulance within 80m:
+   ├─ Speed: × 0.35 (Slowed significantly)
+   ├─ Visual: Much slower than normal
+   └─ Duration: Increases as ambulance gets closer
+
+
+7. PATH HIGHLIGHTING
+   ===================
+   
+   Route to Accident (BLUE path):
+   ├─ Color: BLUE (0,0,255)
+   ├─ Line width: 3 pixels
+   ├─ Visible: Always on (entire path shown)
+   ├─ Starts: DEPOT
+   ├─ Ends: ACCIDENT scene
+   └─ Example: Shows ambulance will pass through 15+ intersections
+   
+   Route to Hospital (RED path):
+   ├─ Color: RED (255,0,0)
+   ├─ Line width: 3 pixels
+   ├─ Visible: Always on (entire path shown)
+   ├─ Starts: ACCIDENT
+   ├─ Ends: HOSPITAL (randomly selected)
+   └─ Example: Shows ambulance will pass through 18+ intersections
+
+
+8. ANIMATION SEQUENCE
+   ====================
+   
+   PHASE 1: Depot → Accident (0-50 seconds)
+   ┌─────────────────────────────────────────┐
+   │ WHITE ambulance starts moving from depot│
+   │ Follows BLUE highlighted path           │
+   │ Passes 2-3 traffic lights               │
+   │ Green lights activate as it approaches  │
+   │ Regular traffic slows down/stops        │
+   │ Ambulance reaches accident scene        │
+   │ [ACCIDENT] marker shows final location  │
+   └─────────────────────────────────────────┘
+   
+   PHASE 2: Load & Transfer (50-180 seconds)
+   ┌─────────────────────────────────────────┐
+   │ Ambulance waits at accident scene       │
+   │ Patient is loaded                       │
+   │ Simulation time passes                  │
+   │ AMB_02 prepares to depart               │
+   └─────────────────────────────────────────┘
+   
+   PHASE 3: Accident → Hospital (180-250 seconds)
+   ┌─────────────────────────────────────────┐
+   │ RED ambulance (AMB_02) starts moving    │
+   │ Follows RED highlighted path            │
+   │ Heads toward selected hospital [+]      │
+   │ Green lights activate along path        │
+   │ Traffic yields/slows down               │
+   │ Ambulance reaches hospital              │
+   │ Mission complete                        │
+   └─────────────────────────────────────────┘
+
+
+9. CONSOLE OUTPUT (Real-time)
+   ===========================
+   
+   What you'll see printed:
+   
+   ┌─ SCENARIO GENERATED ─────────────────────────────────────┐
+   | Accident Location: Central Market          (3487.3, 2191.7)
+   | Hospital Destination: Devini Eye Hospital (3237.1, 2068.1)
+   └─────────────────────────────────────────────────────────┘
+   
+   00:48:05.317 [CORRIDOR 🟢] AMB_01 CORRIDOR ACTIVATED at 245.7m
+   00:48:05.445 [REROUTE ➜] AMB_01 recalc #4 (19 → 13 edges)
+   00:48:05.757 [STATUS] AMB_01: 48.9km/h | Routes: 5 | Dist: 674m
+   00:48:06.814 [CORRIDOR 🟢] AMB_01 CORRIDOR DEACTIVATED (passed)
+
+
+10. LEGEND/KEY
+    ==========
+    
+    SYMBOLS ON MAP:
+    □  = Depot (starting point) - BLUE
+    ❌  = Accident (emergency location) - RED
+    ⊕  = Hospital (destination) - MAGENTA
+    ━━━ = Ambulance route (path) - BLUE or RED
+    ●  = Traffic light - GREEN or RED
+    
+    VEHICLE COLORS:
+    ⚪ = AMB_01 (white ambulance, Depot→Accident)
+    🔴 = AMB_02 (red ambulance, Accident→Hospital)
+    🔵 = Regular traffic (blue cars)
+    🟡 = Buses (yellow)
+    🟤 = Trucks (brown)
+    🟠 = Motorcycles (orange)
+    
+    LIGHT STATES:
+    🟢 = GREEN (traffic can go) [CORRIDOR ACTIVE]
+    🔴 = RED (traffic must stop) [BLOCKING]
+    🟡 = YELLOW (prepare to stop) [TRANSITION]
+
+
+11. WHAT HAPPENS IN DIFFERENT SCENARIOS
+    ====================================
+    
+    Scenario A: Ambulance meets heavy traffic
+    ┌─────────────────────────────────────────┐
+    │ ✓ Ambulance slows down initially       │
+    │ ✓ Green corridors activate             │
+    │ ✓ Traffic ahead stops (YIELD_M)        │
+    │ ✓ All vehicles clear the path          │
+    │ ✓ Ambulance accelerates through        │
+    │ ✓ Proceeds to next intersection        │
+    └─────────────────────────────────────────┘
+    
+    Scenario B: Ambulance near traffic light
+    ┌─────────────────────────────────────────┐
+    │ ✓ Distance < 250m                       │
+    │ ✓ TraCI detects ambulance approaching  │
+    │ ✓ Light state changes to GREEN          │
+    │ ✓ All ambulance lanes: green           │
+    │ ✓ Cross-traffic lanes: red             │
+    │ ✓ Ambulance crosses safely             │
+    │ ✓ Light restores after passage         │
+    └─────────────────────────────────────────┘
+    
+    Scenario C: Ambulance recalculates route
+    ┌─────────────────────────────────────────┐
+    │ ✓ Every 0.5 seconds: new route check   │
+    │ ✓ Current path edges: 19               │
+    │ ✓ Obstacle detected on route           │
+    │ ✓ Dijkstra calculates bypass           │
+    │ ✓ New route edges: 16                  │
+    │ ✓ Vehicle follows new path             │
+    │ ✓ Log: "REROUTE recalc #4 (19→16)"     │
+    └─────────────────────────────────────────┘
+
+
+12. INTERACTIVE FEATURES (In SUMO GUI)
+    ==================================
+    
+    You can see:
+    ✓ Zoom in/out on map
+    ✓ Follow ambulance movement
+    ✓ Watch traffic light changes
+    ✓ Track vehicle speeds
+    ✓ View route paths
+    ✓ Monitor time progression (t=0 to t=600s)
+    
+    You cannot do (automatic control):
+    - Change ambulance destination
+    - Override traffic lights manually
+    - Pause/restart simulation
+    → These require console commands or code changes
+
+
+================================================================================
+INTERPRETATION GUIDE
+=====================
+
+GREEN traffic light = SUCCESS
+  ✓ Ambulance path is clear
+  ✓ Intelligent control working
+  ✓ Green corridor activated
+  ✓ Ambulance can proceed safely
+
+BLUE path highlighting = Route to accident
+  ✓ Ambulance will follow this path
+  ✓ Shows all roads it will traverse
+  ✓ Helps predict ambulance location
+  ✓ Used by tracer for route optimization
+
+SLOWED TRAFFIC around ambulance = YIELDING WORKING
+  ✓ Regular vehicles are cooperating
+  ✓ Emergency priority enforced
+  ✓ Ambulance has right-of-way
+  ✓ Safety mechanisms active
+
+REROUTE LOG ENTRIES = OPTIMIZATION
+  ✓ Shortest-path algorithm running
+  ✓ Route being optimized continuously
+  ✓ Edges count decreasing = getting closer
+  ✓ System adapting to conditions
+
+================================================================================
+END OF VISUAL GUIDE
+================================================================================

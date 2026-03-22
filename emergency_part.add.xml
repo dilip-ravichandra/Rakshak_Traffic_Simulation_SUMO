@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PROJECT RAKSHAK v5 — Emergency Additional File
+         City: Solapur, Maharashtra
+         8 real TL junctions — emergency programs with exact state lengths
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- ── EMERGENCY TL PROGRAMS ─────────────────────────────────
+         Switched to by TraCI when ambulance is within corridor range.
+         Exact state_len matches the network tlLogic connections.
+         Restored safely by TraCI using program "0" on departure.
+         ─────────────────────────────────────────────────────────── -->
+
+    <!-- 11277132081 : state_len=9 (prog 0) -->
+    <tlLogic id="11277132081" type="static" programID="emergency" offset="0">
+        <phase duration="300" state="GGGGGGGGG" name="CORRIDOR_GREEN"/>
+    </tlLogic>
+
+    <!-- 1474299153 : state_len=16 -->
+    <tlLogic id="1474299153" type="static" programID="emergency" offset="0">
+        <phase duration="300" state="GGGGGGGGGGGGGGGG" name="CORRIDOR_GREEN"/>
+    </tlLogic>
+
+    <!-- 3345763619 : state_len=16 -->
+    <tlLogic id="3345763619" type="static" programID="emergency" offset="0">
+        <phase duration="300" state="GGGGGGGGGGGGGGGG" name="CORRIDOR_GREEN"/>
+    </tlLogic>
+
+    <!-- 3760364148 : state_len=3 -->
+    <tlLogic id="3760364148" type="static" programID="emergency" offset="0">
+        <phase duration="300" state="GGG" name="CORRIDOR_GREEN"/>
+    </tlLogic>
+
+    <!-- 4373919700 : state_len=10 -->
+    <tlLogic id="4373919700" type="static" programID="emergency" offset="0">
+        <phase duration="300" state="GGGGGGGGGG" name="CORRIDOR_GREEN"/>
+    </tlLogic>
+
+    <!-- 4376877470 : state_len=16 -->
+    <tlLogic id="4376877470" type="static" programID="emergency" offset="0">
+        <phase duration="300" state="GGGGGGGGGGGGGGGG" name="CORRIDOR_GREEN"/>
+    </tlLogic>
+
+    <!-- 4408064911 : state_len=17 -->
+    <tlLogic id="4408064911" type="static" programID="emergency" offset="0">
+        <phase duration="300" state="GGGGGGGGGGGGGGGGG" name="CORRIDOR_GREEN"/>
+    </tlLogic>
+
+    <!-- 672520193 : state_len=16 -->
+    <tlLogic id="672520193" type="static" programID="emergency" offset="0">
+        <phase duration="300" state="GGGGGGGGGGGGGGGG" name="CORRIDOR_GREEN"/>
+    </tlLogic>
+
+    <!-- ── AMBULANCE VEHICLE TYPE ─────────────────────────────── -->
+    <vType id="emergency_button_ambulance"
+           vClass="emergency"
+           length="6.9" width="2.45" height="2.95"
+           color="1,1,1"
+           maxSpeed="24.0"
+           accel="2.8" decel="6.0" emergencyDecel="9.0"
+           sigma="0.0" tau="0.5"
+           speedFactor="1.35" speedDev="0.0"
+           guiShape="emergency"
+           laneChangeModel="LC2013"
+           jmIgnoreKeepClearTime="-1"
+           jmDriveAfterRedTime="200"
+           impatience="1.0"/>
+
+    <!-- ── AREA CENTER MARKER ─────────────────────────────────── -->
+    <poi id="AREA_CENTER" type="focus.area"
+         color="0,128,255" x="3500" y="2100"
+         layer="30" width="25" height="25"
+         name="[AREA] Emergency Demo Zone"/>
+
+    <!-- ── DEPOT ─────────────────────────────────────────────── -->
+    <poi id="DEPOT_01" type="emergency.depot"
+         color="30,144,255" x="3079.48" y="1714.26"
+         layer="35" width="28" height="28"
+         name="[DEPOT] Ambulance Station Alpha"/>
+
+    <poi id="DEPOT_02" type="emergency.depot"
+         color="30,144,255" x="3922.30" y="2326.56"
+         layer="35" width="28" height="28"
+         name="[DEPOT] Ambulance Station Beta"/>
+
+    <!-- ── HOSPITAL CHOICES ───────────────────────────────────── -->
+    <poi id="HOSPITAL_01" type="hospital"
+         color="255,0,128" x="3727.73" y="1301.58"
+         layer="35" width="28" height="28"
+         name="[HOSPITAL] Hospital Main"/>
+
+    <poi id="HOSPITAL_02" type="hospital"
+         color="255,0,128" x="3359.47" y="2028.34"
+         layer="35" width="28" height="28"
+         name="[HOSPITAL] District Hospital"/>
+
+    <poi id="HOSPITAL_03" type="hospital"
+         color="255,0,128" x="3237.14" y="2068.09"
+         layer="35" width="28" height="28"
+         name="[HOSPITAL] Devini Eye Hospital"/>
+
+    <poi id="HOSPITAL_04" type="hospital"
+         color="255,0,128" x="3338.49" y="1922.46"
+         layer="35" width="28" height="28"
+         name="[HOSPITAL] General Hospital"/>
+
+    <poi id="HOSPITAL_05" type="hospital"
+         color="255,0,128" x="3472.00" y="2190.00"
+         layer="35" width="28" height="28"
+         name="[HOSPITAL] City Care Hospital"/>
+
+    <poi id="HOSPITAL_06" type="hospital"
+         color="255,0,128" x="3590.00" y="1845.00"
+         layer="35" width="28" height="28"
+         name="[HOSPITAL] Westside Trauma Center"/>
+
+    <poi id="HOSPITAL_07" type="hospital"
+         color="255,0,128" x="3415.00" y="1695.00"
+         layer="35" width="28" height="28"
+         name="[HOSPITAL] Community Medical Center"/>
+
+    <poi id="HOSPITAL_08" type="hospital"
+         color="255,0,128" x="3260.00" y="2245.00"
+         layer="35" width="28" height="28"
+         name="[HOSPITAL] North Emergency Clinic"/>
+
+</additional>

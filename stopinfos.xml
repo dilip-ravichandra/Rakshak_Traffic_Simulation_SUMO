@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-03-19T01:26:18.023041+05:30 by Eclipse SUMO GUI 1.26.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="D:\tools\2026-03-18-22-53-42\osm.net.xml.gz"/>
+        <route-files value="D:\tools\2026-03-18-22-53-42\osm_pt.rou.xml,D:\tools\2026-03-18-22-53-42\osm.bicycle.rou.xml,D:\tools\2026-03-18-22-53-42\osm.bus.rou.xml,D:\tools\2026-03-18-22-53-42\osm.motorcycle.rou.xml,D:\tools\2026-03-18-22-53-42\osm.passenger.rou.xml,D:\tools\2026-03-18-22-53-42\osm.rail.rou.xml,D:\tools\2026-03-18-22-53-42\osm.truck.rou.xml"/>
+        <additional-files value="D:\tools\2026-03-18-22-53-42\osm.poly.xml.gz,D:\tools\2026-03-18-22-53-42\osm_stops.add.xml,D:\tools\2026-03-18-22-53-42\output.add.xml,D:\tools\2026-03-18-22-53-42\main.xml,D:\tools\2026-03-18-22-53-42\rakshak.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="D:\tools\2026-03-18-22-53-42\tripinfos.xml"/>
+        <stop-output value="D:\tools\2026-03-18-22-53-42\stopinfos.xml"/>
+        <statistic-output value="D:\tools\2026-03-18-22-53-42\stats.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="86400"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <collision.action value="warn"/>
+        <scale value="0.15"/>
+        <emergency-insert value="true"/>
+        <tls.actuated.jam-threshold value="30"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.adaptation-steps value="18"/>
+        <device.rerouting.adaptation-interval value="10"/>
+    </routing>
+
+    <report>
+        <verbose value="true"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="false"/>
+    </report>
+
+    <bluelight_device>
+        <device.bluelight.explicit value="AMB_01 AMB_02"/>
+        <device.bluelight.reactiondist value="25.0"/>
+    </bluelight_device>
+
+    <traci_server>
+        <remote-port value="55239"/>
+    </traci_server>
+
+    <gui_only>
+        <gui-settings-file value="D:\tools\2026-03-18-22-53-42\rakshak.view.xml"/>
+        <delay value="50"/>
+        <tracker-interval value="0.5"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
+    <stopinfo id="pt_train_12702:0.0" type="pt_train" lane="1314946618_0" pos="619.08" parking="0" started="83.00" ended="113.00" delay="0.00" busStop="5903261164" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_train_12701:0.0" type="pt_train" lane="625212616#0_0" pos="442.25" parking="0" started="278.00" ended="308.00" delay="0.00" busStop="5903586666" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_train_12220:0.0" type="pt_train" lane="625212616#0_0" pos="442.25" parking="0" started="417.50" ended="448.00" delay="0.00" busStop="5903586666" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="pt_train_12219:0.0" type="pt_train" lane="1314946618_0" pos="619.08" parking="0" started="676.00" ended="696.00" delay="132.00" busStop="5903261164" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+</stops>

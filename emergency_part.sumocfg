@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <!-- PROJECT RAKSHAK - Smart Ambulance Green Corridor, Solapur -->
+    <!-- Launch: run_emergency_button.bat                           -->
+
+    <input>
+        <net-file value="osm.net.xml.gz"/>
+        <route-files value="osm_pt.rou.xml,osm.bicycle.rou.xml,osm.bus.rou.xml,osm.motorcycle.rou.xml,osm.passenger.rou.xml,osm.rail.rou.xml,osm.truck.rou.xml"/>
+        <additional-files value="osm.poly.xml.gz,osm_stops.add.xml,output.add.xml,emergency_part.add.xml"/>
+    </input>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <collision.action value="warn"/>
+        <scale value="1.00"/>
+        <emergency-insert value="true"/>
+    </processing>
+
+    <time>
+        <begin value="0"/>
+        <end value="43200"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <report>
+        <verbose value="false"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <gui_only>
+        <gui-settings-file value="rakshak.view.xml"/>
+        <delay value="50"/>
+        <tracker-interval value="0.5"/>
+    </gui_only>
+
+</sumoConfiguration>

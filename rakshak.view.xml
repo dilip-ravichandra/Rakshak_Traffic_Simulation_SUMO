@@ -1,0 +1,50 @@
+<viewsettings>
+
+    <!-- PROJECT RAKSHAK v5 - Smart City Emergency Command View -->
+
+    <scheme name="rakshak_cmd">
+        <background backgroundColor="22,26,34" showGrid="0"/>
+
+        <edges laneEdgeMode="0" scaleMode="0"
+               laneShowBorders="1" showBikeMarkings="1"
+               showLinkDecals="1" showLinkRules="1"
+               showRails="1" showSignals="1" showPedCrossings="1">
+            <colorScheme name="uniform">
+                <entry color="55,62,75" name="road"/>
+            </colorScheme>
+        </edges>
+
+        <vehicles vehicleMode="0" vehicleQuality="2"
+                  show_blinker="1" drawMinGap="1" scaleLength="1">
+            <colorScheme name="by type">
+                <entry color="255,240,0"   name="emergency_button_ambulance"/>
+                <entry color="255,240,0"   name="rakshak_ambulance"/>
+                <entry color="160,175,200" name="veh_passenger"/>
+                <entry color="120,130,145" name="bike_bicycle"/>
+                <entry color="100,110,130" name="bus_bus"/>
+                <entry color="90,100,115"  name="motorcycle_motorcycle"/>
+                <entry color="80,90,100"   name="truck_truck"/>
+                <entry color="170,180,200"/>
+            </colorScheme>
+        </vehicles>
+
+        <junctions junctionMode="0" drawShape="1"
+                   showLane2LaneConnections="1">
+            <colorScheme name="by type">
+                <entry color="48,56,68"    name="priority"/>
+                <entry color="220,80,80"   name="traffic_light"/>
+                <entry color="60,140,255"  name="right_before_left"/>
+                <entry color="48,56,68"    name="dead_end"/>
+            </colorScheme>
+        </junctions>
+
+        <pois poiMode="1" poiSize="20.00" poiName="1" poiColor="1"/>
+        <polys polyMode="1" polyName="0" polyType="0" polyColor="1"/>
+        <legend showSizeLegend="0" showColorLegend="0"/>
+    </scheme>
+
+    <!-- Start view centred on the demo area -->
+    <viewport x="3500" y="2100" zoom="400" angle="0.00"/>
+    <delay value="50"/>
+
+</viewsettings>

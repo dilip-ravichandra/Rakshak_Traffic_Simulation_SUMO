@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PROJECT RAKSHAK - Smart Ambulance Green Corridor
+  City: Solapur, Maharashtra
+  
+  This file adds:
+  - Emergency TL programs for existing real TL junctions
+  - POIs (Depot, Accident, Hospitals)
+  - Ambulance vehicle types and routes
+  - Ambulance vehicles AMB_01 and AMB_02
+  - Background traffic vehicles
+  - Induction loop detectors
+  - Ambulance stop waypoints
+  
+     Network has 2 REAL traffic light junctions:
+          3760364148 (3 links)  and  672520193 (16 links)
+  
+     Emergency programs added for both - all GREEN during corridor
+-->
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+
+     <!-- ══════════════════════════════════════════════
+           EMERGENCY TL CONTROL
+           Dynamic emergency states are applied by TraCI at runtime.
+           (No static emergency tlLogic is loaded here to avoid
+           net/program compatibility warnings.)
+           ══════════════════════════════════════════════ -->
+
+    <!-- ══════════════════════════════════════════════
+         POINTS OF INTEREST
+         ══════════════════════════════════════════════ -->
+
+    <!-- Depot (Blue square) - starting point for ambulance -->
+    <poi id="DEPOT"      type="emergency.depot"
+         color="0,102,204"  x="3079.48" y="1714.26"
+         layer="10" width="25" height="25" name="[DEPOT] AMBULANCE START"/>
+
+    <!-- Accident Scene (RED) - marked as large red X -->
+    <poi id="ACCIDENT"   type="accident.scene"
+         color="255,0,0"    x="3922.30" y="2326.56"
+         layer="12" width="30" height="30" name="[ACCIDENT] RED INCIDENT"/>
+
+    <!-- Patient (Orange dot) -->
+    <poi id="PATIENT"    type="emergency.patient"
+         color="255,165,0"  x="3940.00" y="2340.00"
+         layer="11" width="18" height="18" name="[PATIENT] Location"/>
+
+    <!-- Hospitals marked with visual indicators (Magenta + symbols) -->
+    <poi id="HOSPITAL_1" type="amenity.hospital"
+         color="255,0,128"  x="3727.73" y="1301.58"
+         layer="10" width="28" height="28" name="[+] Hospital Main"/>
+
+    <poi id="HOSPITAL_2" type="amenity.hospital"
+         color="255,0,128"  x="3359.47" y="2028.34"
+         layer="10" width="28" height="28" name="[+] Solapur District Hospital"/>
+
+    <poi id="HOSPITAL_3" type="amenity.hospital"
+         color="255,0,128"  x="3237.14" y="2068.09"
+         layer="10" width="28" height="28" name="[+] Devini Eye Hospital"/>
+
+    <poi id="HOSPITAL_4" type="amenity.hospital"
+         color="255,0,128"  x="3338.49" y="1922.46"
+         layer="10" width="28" height="28" name="[+] General Hospital"/>
+
+    <!-- ══════════════════════════════════════════════
+         VEHICLE TYPES
+         ══════════════════════════════════════════════ -->
+
+    <vType id="rakshak_ambulance"
+           vClass="emergency"
+           length="6.5" width="2.5" height="2.8"
+           color="1,0.9,0"
+           maxSpeed="22.2"
+           accel="2.5" decel="6.0" emergencyDecel="9.0"
+           sigma="0.0" tau="0.5"
+           speedFactor="1.3" speedDev="0.0"
+           lcStrategic="10.0" lcCooperative="1.0"
+           jmIgnoreKeepClearTime="-1"
+           jmDriveAfterRedTime="200"
+           jmTimegapMinor="0.1"
+           impatience="1.0"
+           guiShape="emergency"
+           laneChangeModel="LC2013"/>
+
+    <!-- ══════════════════════════════════════════════
+         AMBULANCE ROUTES
+         Phase 1: Depot -> Accident  (15 hops, BFS verified)
+         Phase 2: Accident -> Hospital (18 hops, BFS verified)
+         ══════════════════════════════════════════════ -->
+
+    <route id="route_depot_to_accident"
+           edges="439977689#1 -439977693 439977690#1 372478296#1 -1138986869#3 247107616 448440777#0 439329183#0 439329185 -247107580#13 439973964#0 439973964#1 247107606#1 439973968 -1064269708#1"
+           color="0,0,255"/>
+
+    <route id="route_accident_to_hospital"
+           edges="439978844#8 -247107580#2 -247107580#1 -247107580#0 222610425#8 222610425#10 222610425#11 53340221#0 53340221#1 53340221#2 439987092#0 439987094 1217064111#0 1217064111#1 1217064111#2 222610805#0 -443182366#2 -443182365#1"
+           color="255,0,128"/>
+
+    <!-- ══════════════════════════════════════════════
+         AMBULANCE VEHICLES
+         bluelight device makes surrounding vehicles yield
+         ══════════════════════════════════════════════ -->
+
+    <!-- AMB_01: WHITE ambulance (Depot → Accident Scene) -->
+    <vehicle id="AMB_01"
+             type="rakshak_ambulance"
+             route="route_depot_to_accident"
+             depart="0" departSpeed="max" departLane="best"
+             color="1.0,1.0,1.0">
+        <param key="has.bluelight.device" value="true"/>
+    </vehicle>
+
+    <!-- AMB_02: RED ambulance (Accident → Hospital) -->
+    <vehicle id="AMB_02"
+             type="rakshak_ambulance"
+             route="route_accident_to_hospital"
+             depart="180" departSpeed="max" departLane="best"
+             color="1.0,0.0,0.0">
+        <param key="has.bluelight.device" value="true"/>
+    </vehicle>
+
+    <!-- ══════════════════════════════════════════════
+         INDUCTION LOOP DETECTORS (ambulance route)
+         ══════════════════════════════════════════════ -->
+
+    <e1Detector id="det_r1_01" lane="439977689#1_0"  pos="5" period="1" file="NUL" friendlyPos="true"/>
+    <e1Detector id="det_r1_02" lane="439977690#1_0"  pos="5" period="1" file="NUL" friendlyPos="true"/>
+    <e1Detector id="det_r1_03" lane="439329183#0_0"  pos="5" period="1" file="NUL" friendlyPos="true"/>
+    <e1Detector id="det_r1_04" lane="439973964#0_0"  pos="5" period="1" file="NUL" friendlyPos="true"/>
+    <e1Detector id="det_r2_01" lane="439978844#8_0"  pos="5" period="1" file="NUL" friendlyPos="true"/>
+    <e1Detector id="det_r2_02" lane="222610425#8_0"  pos="5" period="1" file="NUL" friendlyPos="true"/>
+    <e1Detector id="det_r2_03" lane="53340221#0_0"   pos="5" period="1" file="NUL" friendlyPos="true"/>
+    <e1Detector id="det_r2_04" lane="1217064111#0_0" pos="5" period="1" file="NUL" friendlyPos="true"/>
+
+    <!-- ══════════════════════════════════════════════
+         AMBULANCE STOP WAYPOINTS
+         ══════════════════════════════════════════════ -->
+
+    <busStop id="stop_depot"
+             lane="439977689#1_0" startPos="5" endPos="25"
+             name="AMBULANCE DEPOT" friendlyPos="true"/>
+
+    <busStop id="stop_accident"
+             lane="-1064269708#1_0" startPos="10" endPos="30"
+             name="ACCIDENT SCENE" friendlyPos="true"/>
+
+    <busStop id="stop_hospital"
+             lane="-443182365#1_0" startPos="5" endPos="25"
+             name="HOSPITAL ENTRANCE" friendlyPos="true"/>
+
+</additional>

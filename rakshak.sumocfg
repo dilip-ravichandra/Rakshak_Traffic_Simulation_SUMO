@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <!-- PROJECT RAKSHAK - Smart Ambulance Green Corridor, Solapur -->
+    <!-- Run from folder: sumo-gui -c rakshak.sumocfg              -->
+
+    <input>
+        <net-file value="osm.net.xml.gz"/>
+        <route-files value="osm_pt.rou.xml,osm.bicycle.rou.xml,osm.bus.rou.xml,osm.motorcycle.rou.xml,osm.passenger.rou.xml,osm.rail.rou.xml,osm.truck.rou.xml"/>
+        <additional-files value="osm.poly.xml.gz,osm_stops.add.xml,output.add.xml,main.xml,rakshak.add.xml"/>
+    </input>
+
+    <o>
+        <tripinfo-output value="tripinfos.xml"/>
+        <stop-output value="stopinfos.xml"/>
+        <statistic-output value="stats.xml"/>
+    </o>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <tls.actuated.jam-threshold value="30"/>
+        <emergency-insert value="true"/>
+        <collision.action value="warn"/>
+        <scale value="0.15"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.adaptation-steps value="18"/>
+        <device.rerouting.adaptation-interval value="10"/>
+    </routing>
+
+    <time>
+        <begin value="0"/>
+        <end value="600"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <report>
+        <verbose value="true"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="false"/>
+    </report>
+
+    <devices>
+        <device.bluelight.explicit value="AMB_01 AMB_02"/>
+        <device.bluelight.reactiondist value="25.0"/>
+    </devices>
+
+    <gui_only>
+        <gui-settings-file value="rakshak.view.xml"/>
+        <delay value="50"/>
+        <tracker-interval value="0.5"/>
+    </gui_only>
+
+</sumoConfiguration>
